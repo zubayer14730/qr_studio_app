@@ -6,6 +6,7 @@ import 'package:qr_code_scanner_generet/generate_qr_code.dart';
 import 'package:qr_code_scanner_generet/history_page.dart';
 import 'package:qr_code_scanner_generet/mini_game.dart';
 import 'package:qr_code_scanner_generet/scan_qr_code.dart';
+import 'app_route.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -121,7 +122,7 @@ class HomePage extends StatelessWidget {
     HapticFeedback.selectionClick();
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => page),
+      fastRoute(page),
     );
   }
 

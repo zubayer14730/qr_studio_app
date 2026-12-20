@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_code_scanner_generet/history_page.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'app_route.dart';
 
 class ScanQrCode extends StatefulWidget {
   const ScanQrCode({super.key});
@@ -162,9 +163,7 @@ class _ScanQrCodeState extends State<ScanQrCode> {
     try {
       final qrCode = await Navigator.push<String>(
         context,
-        MaterialPageRoute(
-          builder: (context) => const _CameraScannerScreen(),
-        ),
+        fastRoute<String>(const _CameraScannerScreen()),
       );
       if (!mounted) return;
       if (qrCode != null && qrCode.isNotEmpty) {
